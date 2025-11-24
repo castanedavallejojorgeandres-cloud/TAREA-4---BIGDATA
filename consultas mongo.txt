@@ -1,0 +1,67 @@
+//Inserción de documentos (insertOne)
+
+db.factura_propinas.insertOne({
+  total_bill: 18.12,
+  tip: 1.42,
+  sex: "Female",
+  smoker: "No",
+  day: "Sun",
+  time: "Dinner",
+  size: 3
+});
+
+//Selección de documentos (find)
+
+db.factura_propinas.find(
+  { smoker: "No", day: "Sun"  },
+);
+
+//seleccion directa query
+{ tip: 3 } 
+
+{ day: "Sat" } 
+
+// Actualización 
+
+db.factura_propinas.updateOne(
+   { total_bill: 16.99 },
+   { $set: { tip: 1.52 } }
+);
+
+
+//Eliminación de documentos
+
+db.factura_propinas.deleteOne({ tip: 3.35 });
+
+
+//consulta con filtros y operadores
+
+//Obtener todas las facturas donde el total de la cuenta (total_bill) sea mayor a 20 y la propina (tip) sea menor o igual a 3.
+
+db.factura_propinas.find({
+  total_bill: { $gt: 20 }, 
+  tip: { $lte: 2 }       
+});
+
+
+//Obtener todas las facturas donde el día sea "Sun" y el monto total (total_bill) esté entre 15 y 30
+
+db.factura_propinas.find({
+  day: "Sun",
+  total_bill: { $gte: 15, $lte: 23 }
+});
+
+
+//Consultas de agregación:	
+
+//promedio de propina
+
+db.factura_propinas.aggregate([
+  { $group: { _id: null, promedio_propina: { $avg: "$tip" } } }
+]);
+
+//Propina promedio por sexo
+
+db.factura_propinas.aggregate([
+  { $group: { _id: "$sex", propina_promedio: { $avg: "$tip" } } }
+]);
